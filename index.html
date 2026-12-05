@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alessandra Feitoza · Psicóloga Clínica & Especialista em Saúde Coletiva</title>
+  <meta name="description"
+    content="Acolhimento ético e psicoterapia clínica para ajudar você a recuperar o equilíbrio emocional nos desafios diários. Atendimento online e presencial.">
+  <meta name="theme-color" content="#F4EEE6">
+  <link rel="icon" href="psicologia-clara-vilela/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Fraunces (Display com eixo SOFT) e Instrument Sans (Texto e UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: "Fraunces Local";
+      src: url("psicologia-clara-vilela/assets/fonts/fraunces.woff2") format("woff2");
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Fraunces Local";
+      src: url("psicologia-clara-vilela/assets/fonts/fraunces-italic.woff2") format("woff2");
+      font-weight: 300 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Instrument Sans Local";
+      src: url("psicologia-clara-vilela/assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       DESIGN SYSTEM TOKENS & RESET
+       Fonte: design-system-clara-vilela.html
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Backgrounds */
+      --marfim: #F4EEE6;
+      /* bg base */
+      --areia: #EBE2D5;
+      --areia-2: #E1D4C2;
+      --papel: #FBF8F3;
+      /* cards e superfícies */
+      --creme: #F7F1E8;
+
+      /* Textos */
+      --tinta: #1E2420;
+      /* texto principal */
+      --tinta-2: #4B514B;
+      /* secundário / apoio */
+      --tinta-3: #7A7D74;
+      /* legendas e metas */
+
+      /* Acento e Marca */
+      --terra: #B5603B;
+      /* CTA primário */
+      --terra-escura: #96492A;
+      /* hover / ativo */
+      --terra-clara: #E4A27D;
+      --ouro: #E6B877;
+
+      /* Botânico e Status */
+      --salvia: #8C9C84;
+      --salvia-clara: #D6DECF;
+      --floresta: #1F2B25;
+      --floresta-2: #2A3830;
+      --floresta-3: #18221D;
+      --status-ok: #5E8F64;
+      /* pulso agenda aberta */
+
+      /* Linhas e Bordas */
+      --linha: rgba(30, 36, 32, 0.12);
+      --linha-forte: rgba(30, 36, 32, 0.24);
+
+      /* Tipografia */
+      --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Instrument Sans', 'Instrument Sans Local', system-ui, -apple-system, sans-serif;
+      --font-display: 'Fraunces', 'Fraunces Local', Georgia, serif;
+
+      /* Raios e Layout */
+      --topo: 88px;
+      --raio: 28px;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+
+      /* Transições e Sombras */
+      --suave: cubic-bezier(.22, 1, .36, 1);
+      --suave-2: cubic-bezier(.65, 0, .35, 1);
+      --shadow-terra: 0 18px 40px -18px rgba(150, 73, 42, .65);
+      --shadow-card: 0 24px 48px -26px rgba(31, 43, 37, .5), inset 0 0 0 1px rgba(255, 255, 255, .7);
+      --shadow-elev: 0 30px 60px -30px rgba(31, 43, 37, .5);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--marfim);
+      color: var(--tinta);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--marfim);
+      color: var(--tinta);
+      font-size: 17px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    /* Grão de papel texturizado sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4.2vw, 64px);
+    }
+
+    /* ==========================================================================
+       HEADER / TOPO
+       ========================================================================== */
+    .topo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: background-color .4s var(--suave), box-shadow .4s var(--suave), height .4s var(--suave);
+      background: rgba(244, 238, 230, 0.85);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .topo__barra {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--topo);
+      gap: 24px;
+    }
+
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .marca__simbolo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      color: var(--terra);
+      transition: transform .8s var(--suave);
+    }
+
+    .marca:hover .marca__simbolo {
+      transform: rotate(-18deg);
+    }
+
+    .marca__texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .marca__nome {
+      font-family: var(--font-display);
+      font-size: 21px;
+      letter-spacing: -0.01em;
+      font-variation-settings: "SOFT" 50;
+      color: var(--tinta);
+    }
+
+    .marca__crp {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--tinta-3);
+    }
+
+    .topo__contato {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       HERO SECTION (PRIMEIRA DOBRA)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: calc(var(--topo) + 40px);
+      padding-bottom: 72px;
+      overflow: hidden;
+      background: var(--marfim);
+    }
+
+    .hero__luz {
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 72vw;
+      height: 72vw;
+      max-width: 1000px;
+      max-height: 1000px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(230, 184, 119, .32), rgba(230, 184, 119, 0));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero__grade {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 440px);
+      align-items: center;
+      gap: clamp(40px, 5vw, 72px);
+    }
+
+    .hero__texto {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Eyebrow / Selo */
+    .selo-agenda {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 8px 18px 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(251, 248, 243, 0.85);
+      box-shadow: inset 0 0 0 1px var(--linha);
+      color: var(--tinta-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .selo-agenda__ponto {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-ok);
+      flex-shrink: 0;
+    }
+
+    .selo-agenda__ponto::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--status-ok);
+      animation: pulso 2.4s var(--suave) infinite;
+    }
+
+    @keyframes pulso {
+      0% {
+        transform: scale(1);
+        opacity: .7;
+      }
+
+      80%,
+      100% {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Headline Principal */
+    .hero__titulo {
+      margin-bottom: 22px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.4vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      font-variation-settings: "SOFT" 50;
+      color: var(--tinta);
+    }
+
+    .hero__titulo em {
+      color: var(--terra);
+      font-weight: 360;
+      font-style: italic;
+    }
+
+    /* Subheadline */
+    .hero__resumo {
+      max-width: 35em;
+      margin-bottom: 32px;
+      color: var(--tinta-2);
+      font-size: clamp(15.5px, 1.1vw, 17.5px);
+      line-height: 1.62;
+    }
+
+    .hero__resumo strong {
+      color: var(--tinta);
+      font-weight: 600;
+    }
+
+    /* Ações e Botões */
+    .hero__acoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .botao {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      height: 58px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .5s var(--suave), box-shadow .5s var(--suave);
+    }
+
+    .botao:hover {
+      transform: translateY(-2px);
+    }
+
+    .botao--terra {
+      background: var(--terra);
+      color: var(--creme);
+      padding-right: 12px;
+    }
+
+    .botao--terra:hover {
+      background: var(--terra-escura);
+      box-shadow: var(--shadow-terra);
+    }
+
+    .botao__icone {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--creme);
+      color: var(--terra);
+      transition: transform .5s var(--suave), background .3s;
+    }
+
+    .botao:hover .botao__icone {
+      transform: translateX(4px);
+    }
+
+    .botao__icone svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Trust Signals */
+    .hero__trust {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--linha);
+      width: 100%;
+      max-width: 42em;
+    }
+
+    .trust-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--tinta);
+    }
+
+    .trust-meta svg {
+      width: 20px;
+      height: 20px;
+      color: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .hero__garantias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      list-style: none;
+      color: var(--tinta-2);
+      font-size: 14px;
+    }
+
+    .hero__garantias li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__garantias li::before {
+      content: "•";
+      color: var(--terra);
+      font-size: 16px;
+    }
+
+    .hero__garantias li:first-child::before {
+      display: none;
+    }
+
+    /* ==========================================================================
+       HERO VISUAL (ARCO & CARDS)
+       ========================================================================== */
+    .hero__visual {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      justify-self: end;
+    }
+
+    /* O Arco Orgânico característico */
+    .arco {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 11 / 14;
+      border-radius: 50% 50% 28px 28px / 39.3% 39.3% 28px 28px;
+      overflow: hidden;
+      background: var(--areia-2);
+      transform: translateZ(0);
+      box-shadow: var(--shadow-elev);
+    }
+
+    .arco__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 1.2s var(--suave);
+    }
+
+    .arco:hover .arco__img {
+      transform: scale(1.03);
+    }
+
+    /* Contorno Arquitetônico deslocado atrás do arco */
+    .hero__visual::before {
+      content: "";
+      position: absolute;
+      inset: -18px 18px 18px -18px;
+      border: 1px solid rgba(181, 96, 59, .45);
+      border-radius: 50% 50% 32px 32px / 39.3% 39.3% 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Selo Giratório */
+    .selo-giro {
+      position: absolute;
+      top: 4%;
+      left: -12%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--terra);
+      color: var(--creme);
+      box-shadow: 0 20px 40px -20px rgba(150, 73, 42, .7);
+    }
+
+    .selo-giro>svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: girar 26s linear infinite;
+    }
+
+    .selo-giro text {
+      fill: currentColor;
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+
+    .selo-giro__centro svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.5;
+    }
+
+    @keyframes girar {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Cards Flutuantes de Apoio */
+    .cartao {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 16px 20px;
+      border-radius: var(--radius-card);
+      background: rgba(251, 248, 243, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-card);
+      color: var(--tinta);
+    }
+
+    .cartao--experiencia {
+      top: 14%;
+      right: -8%;
+    }
+
+    .cartao--especialidade {
+      bottom: 8%;
+      left: -10%;
+      max-width: 260px;
+    }
+
+    .cartao__rotulo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+
+    .cartao__titulo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--tinta);
+    }
+
+    .cartao__desc {
+      font-size: 13px;
+      color: var(--tinta-3);
+    }
+
+    /* ==========================================================================
+   FAIXA MARQUEE (TRANSIÇÃO ENTRE DOBRAS)
+   ========================================================================== */
+    .faixa {
+      position: relative;
+      overflow: clip;
+      padding: 12px 0;
+      /* Reduzido de 24px para 12px */
+      border-block: 1px solid var(--linha);
+      background: var(--areia);
+    }
+
+    .faixa__trilho {
+      display: flex;
+      width: max-content;
+      animation: faixa 36s linear infinite;
+      /* Ajustado levemente para manter o ritmo visual */
+    }
+
+    .faixa__grupo {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 18px;
+      /* Reduzido de 36px para 18px */
+      padding-right: 18px;
+      /* Deve ser sempre igual ao gap para o loop ser perfeito */
+    }
+
+    .faixa span {
+      font-family: var(--font-display);
+      font-size: clamp(12px, 1.4vw, 19px);
+      /* Exatos 50% de clamp(24px, 2.8vw, 38px) */
+      font-style: italic;
+      font-weight: 400;
+      /* Aumentado levemente de 340 para 400 para não perder leitura em tamanho menor */
+      letter-spacing: -.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      color: var(--tinta);
+    }
+
+    .faixa i {
+      flex-shrink: 0;
+      width: 6px;
+      /* Reduzido de 11px para 6px */
+      height: 6px;
+      /* Reduzido de 11px para 6px */
+      border-radius: 0 50% 0 50%;
+      background: var(--terra);
+    }
+
+    @keyframes faixa {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ==========================================================================
+       DOBRA 2: SUCCESS / TRANQUILIZAÇÃO (PASSO A PASSO DO WHATSAPP)
+       ========================================================================== */
+    .tranquilizacao {
+      position: relative;
+      padding-block: clamp(72px, 8vw, 110px);
+      background: var(--papel);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .tranquilizacao__box {
+      background: var(--marfim);
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      padding: clamp(32px, 5vw, 56px);
+      box-shadow: 0 16px 36px -20px rgba(31, 43, 37, 0.12);
+    }
+
+    .tranquilizacao__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .tranquilizacao__badge-ico {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(94, 143, 100, 0.14);
+      color: var(--status-ok);
+      flex-shrink: 0;
+    }
+
+    .tranquilizacao__badge-ico svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .tranquilizacao__intro {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .olho {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+
+    .olho::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .tranquilizacao__titulo {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      color: var(--tinta);
+    }
+
+    .tranquilizacao__sub {
+      color: var(--tinta-2);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .passos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .passo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px 22px;
+      background: var(--papel);
+      border: 1px solid var(--linha);
+      border-radius: 20px;
+      transition: transform .4s var(--suave), box-shadow .4s var(--suave), border-color .4s;
+    }
+
+    .passo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -18px rgba(31, 43, 37, 0.2);
+      border-color: rgba(181, 96, 59, 0.35);
+    }
+
+    .passo-card__topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .passo-card__num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--terra);
+      background: rgba(181, 96, 59, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .passo-card__ico {
+      width: 22px;
+      height: 22px;
+      color: var(--terra);
+    }
+
+    .passo-card__titulo {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--tinta);
+    }
+
+    .passo-card__texto {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--tinta-2);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       DOBRA 3: PROBLEM-AGITATE (IDENTIFICAÇÃO DAS DORES & A VIRADA)
+       ========================================================================== */
+    .problemas-secao {
+      position: relative;
+      padding-block: clamp(80px, 9vw, 130px);
+      background: var(--marfim);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .problemas-secao__head {
+      max-width: 44em;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    .secao-titulo {
+      margin-top: 14px;
+      margin-bottom: 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 3.6vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      font-weight: 400;
+      color: var(--tinta);
+    }
+
+    .secao-titulo em {
+      color: var(--terra);
+      font-style: italic;
+      font-weight: 360;
+    }
+
+    .secao-lead {
+      font-size: clamp(16.5px, 1.25vw, 19px);
+      line-height: 1.6;
+      color: var(--tinta-2);
+    }
+
+    .dores-grade {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .dor-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px 28px;
+      border-radius: var(--raio);
+      background: var(--papel);
+      border: 1px solid var(--linha);
+      transition: transform .5s var(--suave), box-shadow .5s var(--suave), background .4s;
+    }
+
+    .dor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px -24px rgba(31, 43, 37, 0.25);
+      background: #FFFFFF;
+      border-color: rgba(181, 96, 59, 0.3);
+    }
+
+    .dor-card__ico {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--areia);
+      color: var(--terra);
+      transition: transform .5s var(--suave), background .4s, color .4s;
+    }
+
+    .dor-card:hover .dor-card__ico {
+      transform: rotate(-8deg) scale(1.05);
+      background: var(--terra);
+      color: var(--creme);
+    }
+
+    .dor-card__ico svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .dor-card__titulo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--tinta);
+      letter-spacing: -0.015em;
+    }
+
+    .dor-card__texto {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--tinta-2);
+      margin: 0;
+    }
+
+    /* Bloco Bariátrica Especializado */
+    .bariatrica-alerta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 28px;
+      border-radius: 20px;
+      background: var(--areia);
+      border: 1px solid var(--linha);
+      margin-bottom: 48px;
+      color: var(--tinta);
+    }
+
+    .bariatrica-alerta__ico {
+      width: 32px;
+      height: 32px;
+      color: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .bariatrica-alerta p {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--tinta-2);
+      margin: 0;
+    }
+
+    .bariatrica-alerta strong {
+      color: var(--tinta);
+    }
+
+    /* Agitação / Custo Invisível e Card da Virada */
+    .agitacao-virada {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .agitacao-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: clamp(28px, 4vw, 44px);
+      border-radius: var(--raio);
+      background: var(--areia-2);
+      border: 1px solid var(--linha);
+    }
+
+    .agitacao-box__tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--terra-escura);
+    }
+
+    .agitacao-box__titulo {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.2vw, 27px);
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      color: var(--tinta);
+    }
+
+    .agitacao-box p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--tinta-2);
+      margin: 0;
+    }
+
+    /* Card Floresta da Virada (Solução & Transição) */
+    .virada-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(32px, 4.5vw, 48px);
+      border-radius: var(--raio);
+      background: var(--floresta);
+      color: var(--creme);
+      box-shadow: 0 28px 54px -24px rgba(24, 34, 29, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .virada-box::after {
+      content: "";
+      position: absolute;
+      right: -20%;
+      bottom: -20%;
+      width: 65%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(230, 184, 119, .2), transparent);
+      pointer-events: none;
+    }
+
+    .virada-box__olho {
+      color: var(--ouro);
+    }
+
+    .virada-box__olho::before {
+      background: currentColor;
+    }
+
+    .virada-box__texto {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.2vw, 2.1rem);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      font-style: italic;
+      font-weight: 340;
+      color: var(--creme);
+      margin: 0;
+    }
+
+    .virada-box__texto em {
+      color: var(--ouro);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .virada-box__rodape {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(247, 241, 232, 0.12);
+    }
+
+    .virada-box__destaque {
+      font-size: 15px;
+      color: rgba(247, 241, 232, 0.85);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       DOBRA 7: SECONDARY CTA (CHAMADO FINAL / ALTA CONTRASTAÇÃO)
+       ========================================================================== */
+    .chamada-final {
+      position: relative;
+      padding-block: clamp(100px, 12vw, 170px);
+      overflow: clip;
+      background: var(--floresta-3);
+      color: var(--creme);
+      border-bottom: 1px solid rgba(247, 241, 232, 0.08);
+    }
+
+    .chamada-final__luz {
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 900px;
+      max-height: 900px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(230, 184, 119, 0.18), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .chamada-final__conteudo {
+      position: relative;
+      z-index: 1;
+      max-width: 48em;
+    }
+
+    .chamada-final .olho {
+      color: var(--ouro);
+      margin-bottom: 20px;
+    }
+
+    .chamada-final .olho::before {
+      background: currentColor;
+    }
+
+    .chamada-final__titulo {
+      margin-bottom: 24px;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      font-weight: 380;
+      color: var(--creme);
+    }
+
+    .chamada-final__titulo em {
+      color: var(--ouro);
+      font-style: italic;
+      font-weight: 340;
+    }
+
+    .chamada-final__texto {
+      max-width: 36em;
+      margin-bottom: 38px;
+      color: rgba(247, 241, 232, 0.78);
+      font-size: clamp(16.5px, 1.25vw, 19px);
+      line-height: 1.65;
+    }
+
+    .chamada-final__acoes {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .chamada-final__micro {
+      font-size: 13.5px;
+      color: rgba(247, 241, 232, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chamada-final__micro::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ouro);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       DOBRA 8: FOOTER (BASE CONFIÁVEL, COMPLIANCE CFP & LEGAL)
+       ========================================================================== */
+    .rodape {
+      padding: clamp(64px, 7vw, 96px) 0 36px;
+      background: var(--floresta-3);
+      color: rgba(247, 241, 232, 0.7);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    .rodape__grade {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+      gap: 40px;
+      margin-bottom: clamp(48px, 6vw, 72px);
+    }
+
+    .rodape__marca-box p {
+      max-width: 22em;
+      margin-top: 18px;
+      font-size: 14.5px;
+      color: rgba(247, 241, 232, 0.65);
+    }
+
+    .rodape__coluna {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .rodape__titulo {
+      margin-bottom: 8px;
+      color: var(--creme);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .rodape a {
+      color: rgba(247, 241, 232, 0.72);
+      transition: color .25s var(--suave);
+    }
+
+    .rodape a:hover {
+      color: var(--ouro);
+    }
+
+    /* Caixa Crise / Suporte de Urgência */
+    .crise {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(247, 241, 232, 0.04);
+      box-shadow: inset 0 0 0 1px rgba(247, 241, 232, 0.12);
+    }
+
+    .crise__titulo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px !important;
+      color: var(--creme);
+      font-family: var(--font-display);
+      font-size: 19px !important;
+    }
+
+    .crise__titulo svg {
+      width: 20px;
+      height: 20px;
+      color: var(--ouro);
+    }
+
+    .crise p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(247, 241, 232, 0.75);
+    }
+
+    .crise a {
+      color: var(--ouro);
+      font-weight: 600;
+    }
+
+    /* Disclaimer Legal / CFP & Ads */
+    .rodape__disclaimer {
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(247, 241, 232, 0.08);
+      margin-bottom: 40px;
+    }
+
+    .rodape__disclaimer p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(247, 241, 232, 0.55);
+    }
+
+    .rodape__disclaimer strong {
+      color: rgba(247, 241, 232, 0.75);
+    }
+
+    /* Assinatura Tipográfica Gigante */
+    .rodape__assinatura {
+      margin: clamp(32px, 5vw, 64px) 0 20px;
+      font-family: var(--font-display);
+      font-size: clamp(48px, 12vw, 160px);
+      font-size: clamp(32px, 8.8vw, 128px);
+      font-weight: 330;
+      font-variation-settings: "SOFT" 60;
+      line-height: .9;
+      letter-spacing: -.05em;
+      text-align: center;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(247, 241, 232, 0.14);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .rodape__base {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(247, 241, 232, 0.1);
+      font-size: 13px;
+      color: rgba(247, 241, 232, 0.5);
+    }
+
+    .rodape__links-legais {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE DAS DOBRAS 7 E 8
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .rodape__grade {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .rodape__grade {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .rodape__base {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .chamada-final__acoes .botao {
+        width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE DAS DOBRAS 2 E 3
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .passos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dores-grade {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .agitacao-virada {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .passos-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .tranquilizacao__header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .bariatrica-alerta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .virada-box__rodape {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE GERAL
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero__grade {
+        grid-template-columns: 1fr;
+        gap: 56px;
+      }
+
+      .hero__visual {
+        justify-self: center;
+        max-width: 400px;
+        margin-inline: auto;
+      }
+
+      .cartao--experiencia {
+        right: -2%;
+      }
+
+      .cartao--especialidade {
+        left: -4%;
+      }
+
+      .selo-giro {
+        left: -6%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --topo: 76px;
+      }
+
+      .hero {
+        padding-top: calc(var(--topo) + 24px);
+        padding-bottom: 56px;
+      }
+
+      .marca__nome {
+        font-size: 19px;
+      }
+
+      .marca__crp {
+        font-size: 10px;
+      }
+
+      .hero__titulo {
+        font-size: clamp(1.85rem, 7.8vw, 2.4rem);
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+
+      .selo-agenda {
+        font-size: 12px;
+        padding: 6px 14px 6px 12px;
+        margin-bottom: 18px;
+      }
+
+      .hero__resumo {
+        font-size: 15px;
+        line-height: 1.55;
+        margin-bottom: 24px;
+      }
+
+      .hero__resumo-extra {
+        display: none;
+      }
+
+      .hero__acoes .botao {
+        width: 100%;
+      }
+
+      .selo-giro {
+        width: 92px;
+        height: 92px;
+        left: -4%;
+        top: -2%;
+      }
+
+      .selo-giro__centro svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .cartao--experiencia {
+        top: 8%;
+        right: -2%;
+        padding: 12px 16px;
+      }
+
+      .cartao--especialidade {
+        bottom: 4%;
+        left: -2%;
+        padding: 12px 16px;
+      }
+
+      .cartao__titulo {
+        font-size: 16px;
+      }
+
+      .hero__garantias {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .hero__garantias li::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       TOPO / HEADER INSTITUCIONAL
+       ========================================================================== -->
+  <header class="topo">
+    <div class="container topo__barra">
+      <a class="marca" href="#" aria-label="Alessandra Feitoza - Voltar ao início">
+        <!-- Ícone / Símbolo Botânico Orgânico do Design System -->
+        <svg class="marca__simbolo" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" stroke-width="1.3" />
+          <path d="M20 8.5c-5.6 3.8-8.3 8.6-8.3 13 0 4.7 3.4 8.6 8.3 9.9 4.9-1.3 8.3-5.2 8.3-9.9 0-4.4-2.7-9.2-8.3-13z"
+            fill="currentColor" />
+          <path d="M20 13.5v17" stroke="#F4EEE6" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <span class="marca__texto">
+          <span class="marca__nome">Alessandra Feitoza</span>
+          <span class="marca__crp">Psicóloga Clínica · CRP: 02/13529</span>
+        </span>
+      </a>
+
+      <div class="topo__contato">
+        <a class="botao botao--terra" style="height: 44px; padding: 0 20px; font-size: 14px;"
+          href="https://wa.me/5581988867222?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20conversa."
+          target="_blank" rel="noopener">
+          <span>Agendar Consulta</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ==========================================================================
+         1. HERO (PRIMEIRA DOBRA RIGOROSA)
+         ========================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__luz" aria-hidden="true"></div>
+
+      <div class="container hero__grade">
+
+        <!-- Coluna de Texto / Copy -->
+        <div class="hero__texto">
+
+          <!-- Eyebrow -->
+          <div class="selo-agenda">
+            <span class="selo-agenda__ponto" aria-hidden="true"></span>
+            <span>Psicologia Clínica | Especialista em Saúde Coletiva • Online e Presencial</span>
+          </div>
+
+          <!-- Headline Principal -->
+          <h1 class="hero__titulo">
+            Pare de tentar dar conta de tudo sozinho(a) enquanto sua <em>saúde mental pede socorro em silêncio.</em>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="hero__resumo">
+            Acolhimento ético e psicoterapia clínica para ajudar você a recuperar o <strong>equilíbrio emocional nos
+              desafios diários</strong><span class="hero__resumo-extra"> — com a escuta humana e técnica de quem atua há
+              <strong>15 anos na área da saúde</strong> (além de atendimento especializado em <strong>avaliação
+                psicológica para cirurgia bariátrica</strong>)</span>.
+          </p>
+
+          <!-- CTA Principal WhatsApp -->
+          <div class="hero__acoes">
+            <a class="botao botao--terra"
+              href="https://wa.me/5581988867222?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20minha%20sess%C3%A3o."
+              target="_blank" rel="noopener">
+              <span>Quero Agendar Minha Sessão pelo WhatsApp</span>
+              <span class="botao__icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <!-- Trust Signals -->
+          <div class="hero__trust">
+            <div class="trust-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span>Alessandra Feitoza — Psicóloga Clínica (CRP: 02/13529)</span>
+            </div>
+            <ul class="hero__garantias">
+              <li>15 anos de experiência na área da saúde</li>
+              <li>Especialista em Saúde Coletiva</li>
+              <li>Sigilo Profissional</li>
+              <li>Atendimento Online e Presencial (Recife/PE)</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Coluna Visual: O Arco Orgânico + Cartões Flutuantes -->
+        <div class="hero__visual">
+
+          <!-- Selo Giratório com os Princípios Clínicos -->
+          <div class="selo-giro" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="selo-caminho" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+              </defs>
+              <text>
+                <textPath href="#selo-caminho" textLength="278" lengthAdjust="spacing">ESCUTA · ACOLHIMENTO · EQUILÍBRIO
+                  · CUIDADO ·</textPath>
+              </text>
+            </svg>
+            <span class="selo-giro__centro">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" stroke-width="1.5" />
+                <path d="M5 19l8-8" stroke-width="1.5" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Retrato Orgânico em Arco Arquitetônico -->
+          <figure class="arco">
+            <img class="arco__img" src="Assets/Foto-Alecssandra.jpg" alt="Alessandra Feitoza, Psicóloga Clínica"
+              width="512" height="652" loading="eager" fetchpriority="high">
+          </figure>
+
+          <!-- Cartão Flutuante 1: Experiência Clínica -->
+          <div class="cartao cartao--experiencia">
+            <span class="cartao__rotulo">Trajetória</span>
+            <span class="cartao__titulo">15 anos na saúde</span>
+            <span class="cartao__desc">Experiência clínica e coletiva</span>
+          </div>
+
+          <!-- Cartão Flutuante 2: Frente Especializada -->
+          <div class="cartao cartao--especialidade">
+            <span class="cartao__rotulo">Atendimento Especializado</span>
+            <span class="cartao__titulo">Avaliação Bariátrica</span>
+            <span class="cartao__desc">Laudo técnico &amp; preparo emocional</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FAIXA FLUIDA MARQUEE (TRANSIÇÃO ENTRE DOBRAS)
+         ========================================================================== -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho">
+        <div class="faixa__grupo">
+          <span>Equilíbrio Emocional</span><i></i>
+          <span>Ansiedade</span><i></i>
+          <span>Sobrecarga</span><i></i>
+          <span>Cirurgia Bariátrica</span><i></i>
+          <span>Saúde Coletiva</span><i></i>
+          <span>Acolhimento Sem Julgamento</span><i></i>
+        </div>
+        <div class="faixa__grupo">
+          <span>Equilíbrio Emocional</span><i></i>
+          <span>Ansiedade</span><i></i>
+          <span>Sobrecarga</span><i></i>
+          <span>Cirurgia Bariátrica</span><i></i>
+          <span>Saúde Coletiva</span><i></i>
+          <span>Acolhimento Sem Julgamento</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. DOBRA: SUCCESS / TRANQUILIZAÇÃO (O QUE ACONTECE A SEGUIR)
+         ========================================================================== -->
+    <section class="tranquilizacao" id="como-funciona-agendamento">
+      <div class="container">
+        <div class="tranquilizacao__box">
+
+          <div class="tranquilizacao__header">
+            <div class="tranquilizacao__badge-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="tranquilizacao__intro">
+              <p class="olho">Acolhimento transparente</p>
+              <h2 class="tranquilizacao__titulo">
+                Você acabou de dar o passo mais importante: <em>escolher não enfrentar esse peso sozinho(a).</em>
+              </h2>
+              <p class="tranquilizacao__sub">
+                Ao clicar no botão e iniciar seu atendimento pelo WhatsApp, veja exatamente o que acontece a seguir:
+              </p>
+            </div>
+          </div>
+
+          <div class="passos-grid">
+
+            <article class="passo-card">
+              <div class="passo-card__topo">
+                <span class="passo-card__num">Passo 01</span>
+                <svg class="passo-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <h3 class="passo-card__titulo">Acolhimento direto e sem robôs</h3>
+              <p class="passo-card__texto">
+                Você conversa diretamente com a equipe/agenda da psicóloga Alessandra Feitoza de forma humana, atenciosa
+                e discreta.
+              </p>
+            </article>
+
+            <article class="passo-card">
+              <div class="passo-card__topo">
+                <span class="passo-card__num">Passo 02</span>
+                <svg class="passo-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3 class="passo-card__titulo">Escolha do formato ideal</h3>
+              <p class="passo-card__texto">
+                Definimos juntos se o seu atendimento será <strong>Online</strong> (privacidade onde você estiver) ou
+                <strong>Presencial</strong> em Recife/PE.
+              </p>
+            </article>
+
+            <article class="passo-card">
+              <div class="passo-card__topo">
+                <span class="passo-card__num">Passo 03</span>
+                <svg class="passo-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="passo-card__titulo">Clareza de horários e valores</h3>
+              <p class="passo-card__texto">
+                Você recebe rapidamente as opções de dias, horários disponíveis e todas as orientações transparentes
+                sobre o funcionamento da sessão.
+              </p>
+            </article>
+
+            <article class="passo-card">
+              <div class="passo-card__topo">
+                <span class="passo-card__num">Passo 04</span>
+                <svg class="passo-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3 class="passo-card__titulo">Sigilo garantido desde o início</h3>
+              <p class="passo-card__texto">
+                Suas informações e sua história são tratadas com absoluto rigor ético, confidencialidade e acolhimento
+                desde a primeira mensagem.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. DOBRA: PROBLEM-AGITATE (IDENTIFICAÇÃO DAS DORES & A VIRADA)
+         ========================================================================== -->
+    <section class="problemas-secao" id="sobrecarga-emocional">
+      <div class="container">
+
+        <div class="problemas-secao__head">
+          <p class="olho">Identificação e acolhimento</p>
+          <h2 class="secao-titulo">
+            Você não precisa estar em colapso para <em>precisar de ajuda.</em>
+          </h2>
+          <p class="secao-lead">
+            Talvez, por fora, você até pareça estar dando conta de tudo. Trabalha, resolve problemas, cuida da família,
+            responde mensagens. Mas, por dentro, o desgaste diário já virou rotina:
+          </p>
+        </div>
+
+        <!-- As 3 Dores Centrais -->
+        <div class="dores-grade">
+
+          <article class="dor-card">
+            <div class="dor-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+                <line x1="12" y1="2" x2="12" y2="12" />
+              </svg>
+            </div>
+            <h3 class="dor-card__titulo">A exaustão que o descanso não resolve</h3>
+            <p class="dor-card__texto">
+              Você dorme, tenta desligar no fim de semana, mas acorda com a mente acelerada, já antecipando tudo o que
+              pode dar errado ou tudo o que ainda precisa resolver.
+            </p>
+          </article>
+
+          <article class="dor-card">
+            <div class="dor-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3 class="dor-card__titulo">O peso de viver no piloto automático</h3>
+            <p class="dor-card__texto">
+              Entre cobranças profissionais, demandas familiares e pressões diárias, você sente que está sempre apagando
+              incêndios — e nunca sobra tempo ou energia para o que você sente.
+            </p>
+          </article>
+
+          <article class="dor-card">
+            <div class="dor-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3v18" />
+                <path d="m4.93 4.93 4.24 4.24" />
+                <path d="m14.83 9.17 4.24-4.24" />
+                <path d="m14.83 14.83 4.24 4.24" />
+                <path d="m4.93 19.07 4.24-4.24" />
+              </svg>
+            </div>
+            <h3 class="dor-card__titulo">A dificuldade de manter o equilíbrio</h3>
+            <p class="dor-card__texto">
+              Pequenos imprevistos tiram você do eixo, gerando irritação, ansiedade, culpa por não ser "forte o
+              suficiente" ou uma sensação silenciosa de solidão mesmo rodeado(a) de pessoas.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Destaque para Avaliação Bariátrica -->
+        <div class="bariatrica-alerta">
+          <svg class="bariatrica-alerta__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <p>
+            <strong>Acompanhamento pré e pós-operatório:</strong> E se você está passando por uma grande decisão de
+            saúde — como o processo para a <strong>cirurgia bariátrica</strong> —, sabe que o desafio não é apenas
+            físico: a ansiedade, as expectativas e a preparação emocional pesam tanto quanto os exames clínicos.
+          </p>
+        </div>
+
+        <!-- O Custo Oculto (Agitação) & A Virada para a Solução -->
+        <div class="agitacao-virada">
+
+          <div class="agitacao-box">
+            <span class="agitacao-box__tag">O custo invisível</span>
+            <h3 class="agitacao-box__titulo">O que acontece ao continuar empurrando com a barriga?</h3>
+            <p>
+              Quando ignoramos os sinais da nossa saúde mental dia após dia, a conta chega de outras formas: no corpo
+              cansado, no sono interrompido, nos relacionamentos desgastados e na perda de sentido diante da própria
+              rotina. Esperar "ficar insuportável" só torna o caminho mais pesado.
+            </p>
+          </div>
+
+          <div class="virada-box">
+            <div>
+              <p class="olho virada-box__olho">A virada</p>
+              <p class="virada-box__texto">
+                “E se você tivesse um espaço semanal, seguro e sem julgamentos para <em>organizar seus pensamentos</em>,
+                fortalecer seus limites e construir um equilíbrio possível para a sua vida real?”
+              </p>
+            </div>
+            <div class="virada-box__rodape">
+              <span class="virada-box__destaque">É exatamente para isso que este espaço existe.</span>
+              <a class="botao botao--terra" style="height: 48px; padding: 0 22px; font-size: 14px;"
+                href="https://wa.me/5581988867222?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20uma%20conversa."
+                target="_blank" rel="noopener">
+                <span>Conversar com a psicóloga</span>
+                <span class="botao__icone" style="width: 32px; height: 32px;" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         DOBRA 7: SECONDARY CTA (CHAMADO FINAL / ALTA CONTRASTAÇÃO)
+         ========================================================================== -->
+    <section class="chamada-final" id="agendar-conversa">
+      <div class="chamada-final__luz" aria-hidden="true"></div>
+
+      <div class="container chamada-final__conteudo">
+
+        <p class="olho">Atendimento Humanizado • Online e Presencial • Psicologia Clínica &amp; Avaliação Bariátrica</p>
+
+        <h2 class="chamada-final__titulo">
+          Você vai continuar carregando esse peso em silêncio mais uma semana, ou vai se dar o direito de ter um
+          <em>espaço de cuidado e escuta agora?</em>
+        </h2>
+
+        <p class="chamada-final__texto">
+          Seu equilíbrio emocional não precisa ficar para depois de tudo dar errado. A agenda da semana está aberta para
+          novos atendimentos clínicos e avaliações para cirurgia bariátrica.
+        </p>
+
+        <div class="chamada-final__acoes">
+          <a class="botao botao--terra"
+            href="https://wa.me/5581988867222?text=Ol%C3%A1%2C%20Alessandra!%20Gostaria%20de%20agendar%20minha%20sess%C3%A3o."
+            target="_blank" rel="noopener">
+            <span>Sim, Quero Agendar Minha Conversa pelo WhatsApp</span>
+            <span class="botao__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+          <span class="chamada-final__micro">
+            Resposta rápida, atendimento ético e sigiloso diretamente com a Psicóloga Alessandra Feitoza.
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       DOBRA 8: FOOTER (BASE CONFIÁVEL, COMPLIANCE CFP & LEGAL)
+       ========================================================================== -->
+  <footer class="rodape">
+    <div class="container">
+
+      <div class="rodape__grade">
+
+        <!-- Identidade e Mini-bio -->
+        <div class="rodape__marca-box">
+          <a class="marca" href="#" aria-label="Alessandra Feitoza - Voltar ao início" style="color: var(--creme);">
+            <svg class="marca__simbolo" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"
+              style="color: var(--ouro);">
+              <circle cx="20" cy="20" r="18.5" stroke-width="1.3" />
+              <path
+                d="M20 8.5c-5.6 3.8-8.3 8.6-8.3 13 0 4.7 3.4 8.6 8.3 9.9 4.9-1.3 8.3-5.2 8.3-9.9 0-4.4-2.7-9.2-8.3-13z"
+                fill="currentColor" />
+              <path d="M20 13.5v17" stroke="#18221D" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+            <span class="marca__texto">
+              <span class="marca__nome" style="color: var(--creme);">Alessandra Feitoza</span>
+              <span class="marca__crp" style="color: rgba(247, 241, 232, 0.55);">Psicóloga Clínica · CRP:
+                02/13529</span>
+            </span>
+          </a>
+          <p>
+            Especialista em Saúde Coletiva com 15 anos de atuação contínua na área da saúde. Atendimento em psicoterapia
+            clínica e avaliação para cirurgia bariátrica.
+          </p>
+        </div>
+
+        <!-- Modalidades -->
+        <div class="rodape__coluna">
+          <p class="rodape__titulo">Atendimento</p>
+          <span>Online para todo o Brasil e Exterior</span>
+          <span>Presencial em Recife/PE</span>
+          <span>Avaliação Psicológica Bariátrica</span>
+          <span>Equilíbrio Emocional no Dia a Dia</span>
+        </div>
+
+        <!-- Contato Direto -->
+        <div class="rodape__coluna">
+          <p class="rodape__titulo">Contato</p>
+          <a href="https://wa.me/5581988867222" target="_blank" rel="noopener">WhatsApp: (81) 98886-7222</a>
+          <a href="mailto:contato@alessandrafeitoza.com.br">contato@alessandrafeitoza.com.br</a>
+          <span>Recife · Pernambuco</span>
+        </div>
+
+        <!-- Apoio em Crise / Saúde Pública -->
+        <div class="crise">
+          <p class="crise__titulo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+            </svg>
+            Precisa de ajuda agora?
+          </p>
+          <p>
+            Em momentos de sofrimento agudo ou crise, ligue <a href="tel:188">188 (CVV)</a>: atendimento gratuito, 24
+            horas por dia. Em urgências médicas, ligue <a href="tel:192">192 (SAMU)</a> ou procure o pronto-socorro mais
+            próximo.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Aviso Ético e Legal (CFP, Meta/Google Ads & LGPD) -->
+      <div class="rodape__disclaimer">
+        <p>
+          <strong>Aviso Ético e Legal:</strong> Este site tem caráter exclusivamente informativo e destina-se à
+          divulgação dos serviços de Psicologia Clínica e Avaliação Psicológica realizados por Alessandra Feitoza (CRP:
+          02/13529), em conformidade com o Código de Ética Profissional do Psicólogo. A psicoterapia é um processo
+          individual e contínuo, não havendo promessa ou garantia de resultados padronizados ou imediatos. Atenção: este
+          canal não realiza atendimento de urgência ou emergência psiquiátrica.
+        </p>
+      </div>
+
+      <!-- Assinatura Tipográfica Editorial -->
+      <p class="rodape__assinatura" aria-hidden="true">Alessandra Feitoza</p>
+
+      <!-- Linha Base de Direitos e Links Legais -->
+      <div class="rodape__base">
+        <p>© 2026 Alessandra Feitoza · Todos os direitos reservados.</p>
+        <div class="rodape__links-legais">
+          <a href="#">Termos de Uso</a>
+          <a href="#">Política de Privacidade (LGPD)</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clara Vilela · Psicologia — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:             #F4EEE6; /* --marfim */
+      --color-surface:        #FBF8F3; /* --papel */
+      --color-surface-2:      #EBE2D5; /* --areia */
+      --color-surface-3:      #E1D4C2; /* --areia-2 */
+      --color-creme:          #F7F1E8; /* --creme */
+      --color-floresta:       #1F2B25; /* --floresta */
+      --color-floresta-2:     #2A3830; /* --floresta-2 */
+      --color-floresta-3:     #18221D; /* --floresta-3 */
+      --color-border:         rgba(30, 36, 32, 0.12); /* --linha */
+      --color-border-strong:  rgba(30, 36, 32, 0.24); /* --linha-forte */
+      --color-border-warm:    rgba(181, 96, 59, 0.32);
+      --color-text:           #1E2420; /* --tinta */
+      --color-text-muted:     #4B514B; /* --tinta-2 */
+      --color-text-dark:      #7A7D74; /* --tinta-3 */
+      --color-accent:         #B5603B; /* --terra */
+      --color-accent-hover:   #96492A; /* --terra-escura */
+      --color-accent-light:   #E4A27D; /* --terra-clara */
+      --color-ouro:           #E6B877; /* --ouro */
+      --color-salvia:         #8C9C84; /* --salvia */
+      --color-salvia-clara:   #D6DECF; /* --salvia-clara */
+      --color-success:        #5E8F64; /* pulso agenda */
+      --color-success-dark:   #4F7A55;
+      --font:                 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --font-display:         'Fraunces', Georgia, serif;
+      --ease-suave:           cubic-bezier(.22, 1, .36, 1);
+      --ease-suave-2:         cubic-bezier(.65, 0, .35, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── PAPER GRAIN TEXTURE (FROM SOURCE) ───────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* ─── SIDEBAR NAV ─────────────────────────────── */
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 48px;
+      background: var(--color-surface);
+      border-right: 1px solid var(--color-border);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 16px 0; gap: 4px; z-index: 100;
+    }
+    .sidebar-num {
+      width: 30px; height: 30px; border: 1px solid var(--color-border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600; color: var(--color-text-dark);
+      cursor: pointer; transition: all 0.2s var(--ease-suave); text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .sidebar-num:hover, .sidebar-num.active {
+      border-color: var(--color-accent);
+      color: var(--color-creme);
+      background: var(--color-accent);
+    }
+    .sidebar-line {
+      width: 1px; flex: 1; background: var(--color-border); margin: 8px 0;
+    }
+
+    /* ─── TOP NAV ─────────────────────────────────── */
+    .topnav {
+      position: fixed; top: 0; left: 48px; right: 0; height: 48px;
+      background: rgba(244, 238, 230, 0.85);
+      border-bottom: 1px solid var(--color-border);
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      display: flex; align-items: center; gap: 0; z-index: 100;
+    }
+    .topnav-logo {
+      padding: 0 20px;
+      font-family: var(--font-display);
+      font-size: 18px; font-weight: 400; letter-spacing: -0.02em;
+      font-variation-settings: "SOFT" 50;
+      color: var(--color-text); border-right: 1px solid var(--color-border);
+      height: 100%; display: flex; align-items: center; gap: 10px;
+    }
+    .topnav-logo span { color: var(--color-accent); font-style: italic; }
+    .topnav-badge {
+      margin-left: 8px; padding: 3px 10px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      background: var(--color-surface);
+      font-size: 10px; font-weight: 600; color: var(--color-text-muted); letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .topnav-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--color-success);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity:1; transform: scale(1); } 50% { opacity:0.45; transform: scale(1.25); } }
+    .topnav-links {
+      display: flex; align-items: center; height: 100%;
+      margin-left: auto; border-left: 1px solid var(--color-border);
+    }
+    .topnav-link {
+      padding: 0 18px; height: 100%; display: flex; align-items: center;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--color-text-muted); text-decoration: none;
+      border-right: 1px solid var(--color-border); transition: color 0.2s, background 0.2s;
+      text-transform: uppercase;
+    }
+    .topnav-link:hover { color: var(--color-text); background: rgba(30, 36, 32, 0.04); }
+    .topnav-cta {
+      padding: 0 22px; height: 100%; display: flex; align-items: center;
+      background: var(--color-accent); color: var(--color-creme) !important;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      text-decoration: none; text-transform: uppercase;
+      transition: background 0.2s var(--ease-suave);
+    }
+    .topnav-cta:hover { background: var(--color-accent-hover); }
+
+    /* ─── LAYOUT ──────────────────────────────────── */
+    .main { margin-left: 48px; padding-top: 48px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 40px; }
+
+    /* ─── HERO ────────────────────────────────────── */
+    .hero {
+      min-height: 360px; position: relative;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 56px 48px; overflow: hidden;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 75% at 85% 20%, rgba(230, 184, 119, 0.34) 0%, transparent 68%),
+        radial-gradient(ellipse 40% 60% at 72% 75%, rgba(181, 96, 59, 0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.28;
+      background-image: linear-gradient(rgba(30, 36, 32, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(30, 36, 32, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 920px; }
+    .hero-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(251, 248, 243, 0.8);
+      border: 1px solid var(--color-border);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      color: var(--color-text-muted); text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-success); }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6.2vw, 76px);
+      font-weight: 380;
+      font-variation-settings: "SOFT" 60;
+      line-height: 0.96;
+      letter-spacing: -0.032em;
+      margin-bottom: 16px;
+      color: var(--color-text);
+    }
+    .hero h1 .dim { color: var(--color-accent); font-style: italic; font-weight: 340; }
+    .hero-sub {
+      font-size: 15px; color: var(--color-text-muted); max-width: 560px;
+      line-height: 1.65; margin-bottom: 28px;
+      border-left: 2px solid var(--color-accent); padding-left: 16px;
+    }
+    .hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--color-accent); color: var(--color-creme);
+      border: none; padding: 13px 26px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+      cursor: pointer; font-family: var(--font);
+      transition: background 0.25s var(--ease-suave), transform 0.25s var(--ease-suave), box-shadow 0.25s var(--ease-suave);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      box-shadow: 0 18px 40px -18px rgba(150, 73, 42, .65);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--color-surface); color: var(--color-text);
+      border: 1px solid var(--color-border-strong); padding: 13px 26px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+      cursor: pointer; font-family: var(--font); transition: background 0.2s, border-color 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: var(--color-surface-2); border-color: var(--color-text); }
+    .hero-meta {
+      display: flex; gap: 18px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      font-size: 12px; font-weight: 500; color: var(--color-text-muted);
+      display: flex; align-items: center; gap: 6px; letter-spacing: 0.02em;
+    }
+    .hero-meta-item::before {
+      content: ''; width: 7px; height: 7px;
+      border-radius: 0 50% 0 50%; background: var(--color-accent);
+      display: inline-block;
+    }
+
+    /* ─── SECTION ─────────────────────────────────── */
+    .section {
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .section-header {
+      display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .section-index {
+      font-size: 11px; font-weight: 600; color: var(--color-accent);
+      letter-spacing: 0.12em; font-family: monospace;
+      border: 1px solid var(--color-border-warm);
+      background: var(--color-surface);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 400; letter-spacing: -0.025em;
+      font-variation-settings: "SOFT" 50;
+    }
+    .section-desc { font-size: 12px; color: var(--color-text-dark); margin-left: auto; font-family: monospace; }
+
+    /* ─── COLORS ──────────────────────────────────── */
+    .color-group-label {
+      font-size: 11px; font-family: monospace; color: var(--color-text-dark);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; margin-top: 24px;
+      font-weight: 600;
+    }
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .color-card {
+      cursor: pointer; transition: transform 0.25s var(--ease-suave), box-shadow 0.25s var(--ease-suave);
+      border: 1px solid var(--color-border);
+      border-radius: 16px; overflow: hidden;
+      background: var(--color-surface);
+    }
+    .color-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-accent);
+      box-shadow: 0 18px 34px -24px rgba(31, 43, 37, 0.35);
+    }
+    .color-swatch { height: 68px; border-bottom: 1px solid var(--color-border); }
+    .color-info { padding: 10px 12px; background: var(--color-surface); }
+    .color-hex { font-size: 12px; font-weight: 700; font-family: monospace; color: var(--color-text); }
+    .color-name { font-size: 11px; color: var(--color-text-dark); margin-top: 2px; letter-spacing: 0.02em; }
+
+    .accent-strip {
+      display: flex; gap: 0; margin-bottom: 24px; border: 1px solid var(--color-border);
+      border-radius: 20px; overflow: hidden;
+    }
+    .accent-block { flex: 1; padding: 22px 16px; cursor: pointer; transition: opacity 0.2s; min-width: 120px; }
+    .accent-block:hover { opacity: 0.9; }
+    .accent-block .hex { font-size: 13px; font-weight: 700; font-family: monospace; color: var(--color-text); }
+    .accent-block .label { font-size: 11px; color: rgba(30, 36, 32, 0.72); margin-top: 3px; letter-spacing: 0.03em; }
+    .accent-block.dark .hex { color: var(--color-creme); }
+    .accent-block.dark .label { color: rgba(247, 241, 232, 0.78); }
+
+    /* ─── STATUS COLORS ───────────────────────────── */
+    .status-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border: 1px solid var(--color-border);
+      border-radius: 999px; background: var(--color-surface);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      font-family: monospace; cursor: pointer; transition: border-color 0.2s;
+    }
+    .status-chip:hover { border-color: var(--color-accent); }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ─── TYPOGRAPHY ──────────────────────────────── */
+    .type-hero {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 380; font-variation-settings: "SOFT" 60;
+      line-height: 0.98; letter-spacing: -0.032em; margin-bottom: 8px;
+    }
+    .type-hero em { color: var(--color-accent); font-style: italic; font-weight: 340; }
+    .type-grid { display: grid; gap: 6px; margin: 24px 0; }
+    .type-row {
+      display: flex; align-items: baseline; gap: 14px;
+      padding: 12px 16px; border: 1px solid var(--color-border);
+      border-radius: 14px;
+      background: var(--color-surface); transition: border-color 0.2s;
+    }
+    .type-row:hover { border-color: var(--color-accent); }
+    .type-tag { font-size: 10px; font-family: monospace; font-weight: 700; color: var(--color-accent); width: 68px; flex-shrink: 0; text-transform: uppercase; }
+    .type-px { font-size: 11px; font-family: monospace; color: var(--color-text-dark); width: 92px; flex-shrink: 0; }
+    .type-weight { font-size: 11px; font-family: monospace; color: var(--color-text-dark); width: 40px; flex-shrink: 0; }
+    .type-sample { font-family: var(--font); color: var(--color-text); }
+    .type-sample--serif { font-family: var(--font-display); font-variation-settings: "SOFT" 50; }
+
+    .weight-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .weight-chip {
+      padding: 14px 18px; border: 1px solid var(--color-border);
+      border-radius: 16px; background: var(--color-surface);
+      transition: border-color 0.2s;
+    }
+    .weight-chip:hover { border-color: var(--color-accent); }
+    .weight-label { font-size: 10px; color: var(--color-text-dark); font-family: monospace; text-transform: uppercase; margin-bottom: 6px; }
+
+    /* ─── SPACING ─────────────────────────────────── */
+    .spacing-list { display: flex; flex-direction: column; gap: 6px; }
+    .spacing-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 16px; border: 1px solid var(--color-border);
+      border-radius: 12px; background: var(--color-surface);
+      transition: border-color 0.2s;
+    }
+    .spacing-row:hover { border-color: var(--color-accent); }
+    .sp-var { font-size: 12px; font-family: monospace; font-weight: 600; color: var(--color-accent); width: 150px; flex-shrink: 0; }
+    .sp-px { font-size: 11px; font-family: monospace; color: var(--color-text-muted); width: 160px; flex-shrink: 0; }
+    .sp-bar-wrap { flex: 1; height: 6px; border-radius: 999px; background: var(--color-surface-2); overflow: hidden; }
+    .sp-bar { height: 100%; border-radius: 999px; background: var(--color-accent); opacity: 0.85; }
+
+    /* ─── RADIUS ──────────────────────────────────── */
+    .radius-grid { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .radius-card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: 18px; padding: 20px 16px; text-align: center;
+      transition: border-color 0.2s, transform 0.2s var(--ease-suave);
+      min-width: 124px; flex: 1; max-width: 168px;
+    }
+    .radius-card:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+    .radius-shape {
+      width: 60px; height: 60px; margin: 0 auto 12px;
+      border: 1.5px solid var(--color-accent); background: rgba(181, 96, 59, 0.10);
+    }
+    .radius-val { font-size: 13px; font-family: monospace; font-weight: 700; color: var(--color-accent); }
+    .radius-name { font-size: 10px; color: var(--color-text-dark); margin-top: 4px; text-transform: uppercase; font-family: monospace; letter-spacing: 0.05em; }
+
+    /* ─── SHADOWS ─────────────────────────────────── */
+    .shadow-list { display: flex; flex-direction: column; gap: 12px; }
+    .shadow-card {
+      display: flex; align-items: center; gap: 22px;
+      padding: 20px 22px; border: 1px solid var(--color-border);
+      border-radius: 20px; background: var(--color-surface);
+      transition: border-color 0.2s; flex-wrap: wrap;
+    }
+    .shadow-card:hover { border-color: var(--color-accent); }
+    .shadow-preview { width: 72px; height: 46px; border-radius: 14px; background: var(--color-surface); flex-shrink: 0; border: 1px solid rgba(30, 36, 32, 0.06); }
+    .shadow-name { font-size: 12px; font-weight: 700; font-family: monospace; color: var(--color-accent); margin-bottom: 4px; text-transform: uppercase; }
+    .shadow-code { font-size: 11px; font-family: monospace; color: var(--color-text-muted); line-height: 1.5; word-break: break-all; }
+
+    /* ─── COMPONENTS ──────────────────────────────── */
+    .comp-stage {
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: 24px; padding: 44px 32px 32px; margin-bottom: 14px; position: relative;
+    }
+    .comp-stage--dark {
+      background: var(--color-floresta);
+      border-color: rgba(247, 241, 232, 0.12);
+      color: var(--color-creme);
+    }
+    .comp-stage-label {
+      position: absolute; top: 0; left: 20px;
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-top: none; border-radius: 0 0 10px 10px;
+      font-size: 10px; font-family: monospace; color: var(--color-text-dark);
+      padding: 3px 10px; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .comp-stage--dark .comp-stage-label {
+      background: var(--color-floresta-2);
+      border-color: rgba(247, 241, 232, 0.14);
+      color: var(--color-ouro);
+    }
+    .comp-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+    /* Extracted real button styles */
+    .ds-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+      height: 54px; padding: 0 26px; border: 0; border-radius: 999px;
+      font-family: var(--font); font-size: 15px; font-weight: 600; letter-spacing: 0.01em;
+      cursor: pointer; text-decoration: none;
+      transition: transform .5s var(--ease-suave), box-shadow .4s var(--ease-suave), background .3s;
+    }
+    .ds-btn--terra { background: var(--color-accent); color: var(--color-creme); padding-right: 8px; }
+    .ds-btn--terra:hover { background: var(--color-accent-hover); box-shadow: 0 18px 40px -18px rgba(150, 73, 42, .65); }
+    .ds-btn__icone {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 50%; background: var(--color-creme); color: var(--color-accent);
+    }
+    .ds-btn--escuro { background: var(--color-text); color: var(--color-creme); }
+    .ds-btn--escuro:hover { background: var(--color-floresta-2); }
+    .ds-btn--contorno { background: transparent; color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+    .ds-btn--contorno:hover { background: var(--color-surface-2); }
+    .ds-btn--claro { background: var(--color-creme); color: var(--color-floresta); }
+    .ds-btn--claro-contorno { background: transparent; color: var(--color-creme); box-shadow: inset 0 0 0 1px rgba(247, 241, 232, 0.3); }
+    .ds-btn--pequeno { height: 44px; padding: 0 20px; font-size: 14px; }
+
+    /* Extracted Tema Card preview */
+    .ds-tema {
+      position: relative; display: flex; flex-direction: column;
+      max-width: 340px; min-height: 290px; padding: 28px;
+      border-radius: 28px; background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      transition: background 0.5s var(--ease-suave), color 0.5s;
+    }
+    .ds-tema:hover { background: var(--color-floresta); color: var(--color-creme); }
+    .ds-tema__num { font-family: var(--font-display); font-size: 15px; color: var(--color-text-dark); }
+    .ds-tema:hover .ds-tema__num { color: rgba(247, 241, 232, 0.5); }
+    .ds-tema__ico {
+      display: grid; place-items: center; width: 54px; height: 54px; margin-top: 20px;
+      border-radius: 50%; background: var(--color-surface-2); color: var(--color-accent);
+    }
+    .ds-tema:hover .ds-tema__ico { background: rgba(247, 241, 232, 0.08); color: var(--color-ouro); }
+    .ds-tema__tit {
+      font-family: var(--font-display); font-size: 26px; font-weight: 400;
+      margin: auto 0 10px; padding-top: 24px; letter-spacing: -0.025em;
+    }
+    .ds-tema__txt { font-size: 15px; color: var(--color-text-muted); margin-bottom: 18px; }
+    .ds-tema:hover .ds-tema__txt { color: rgba(247, 241, 232, 0.74); }
+    .ds-tema__lnk { font-size: 14px; font-weight: 600; color: var(--color-accent); }
+    .ds-tema:hover .ds-tema__lnk { color: var(--color-ouro); }
+
+    /* ─── CODE BLOCKS ─────────────────────────────── */
+    .code-wrap {
+      background: var(--color-floresta-3); border: 1px solid rgba(30, 36, 32, 0.16);
+      border-radius: 18px; position: relative; overflow: hidden;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; border-bottom: 1px solid rgba(247, 241, 232, 0.1);
+      background: var(--color-floresta);
+    }
+    .code-lang { font-size: 10px; font-family: monospace; color: rgba(247, 241, 232, 0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+    .copy-btn {
+      background: transparent; border: 1px solid rgba(247, 241, 232, 0.22);
+      border-radius: 999px;
+      color: var(--color-creme); font-size: 10px; font-family: monospace;
+      padding: 4px 12px; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .copy-btn:hover { border-color: var(--color-ouro); color: var(--color-ouro); }
+    .code-wrap pre {
+      padding: 18px; font-family: monospace; font-size: 12px;
+      line-height: 1.8; overflow-x: auto; white-space: pre;
+      color: var(--color-creme);
+    }
+    .c { color: rgba(247, 241, 232, 0.45); } /* comment */
+    .k { color: var(--color-ouro); } /* key/var */
+    .v { color: var(--color-salvia-clara); } /* value */
+    .s { color: var(--color-accent-light); } /* string */
+
+    /* ─── TOKENS SECTION ──────────────────────────── */
+    .tokens-full {
+      background: var(--color-floresta-3); border: 1px solid rgba(30, 36, 32, 0.16);
+      border-radius: 20px; position: relative; overflow: hidden;
+    }
+
+    /* ─── QUICKSTART ──────────────────────────────── */
+    .qs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .qs-card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: 20px; padding: 22px; transition: border-color 0.2s;
+    }
+    .qs-card:hover { border-color: var(--color-accent); }
+    .qs-num { font-family: var(--font-display); font-size: 34px; font-weight: 400; color: var(--color-accent); opacity: 0.45; margin-bottom: 6px; }
+    .qs-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .qs-desc { font-size: 13.5px; color: var(--color-text-muted); line-height: 1.6; }
+    .qs-desc code { background: rgba(181, 96, 59, 0.12); color: var(--color-accent-hover); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+
+    /* ─── TOAST ───────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: var(--color-floresta); border: 1px solid var(--color-ouro);
+      border-radius: 999px;
+      padding: 10px 20px; font-size: 12px; font-family: monospace;
+      color: var(--color-creme); letter-spacing: 0.06em; text-transform: uppercase;
+      box-shadow: 0 18px 36px -14px rgba(24, 34, 29, 0.55);
+      transform: translateY(60px); opacity: 0;
+      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .topnav { left: 0; }
+      .hero { padding: 40px 24px; }
+      .section { padding: 48px 24px; }
+      .qs-grid { grid-template-columns: 1fr; }
+      .topnav-links { display: none; }
+      .accent-strip { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR NUMERADA -->
+<nav class="sidebar" aria-label="Navegação por seções">
+  <a href="#colors"     class="sidebar-num">01</a>
+  <a href="#typography" class="sidebar-num">02</a>
+  <a href="#spacing"    class="sidebar-num">03</a>
+  <a href="#radius"     class="sidebar-num">04</a>
+  <a href="#shadows"    class="sidebar-num">05</a>
+  <a href="#components" class="sidebar-num">06</a>
+  <div class="sidebar-line"></div>
+  <a href="#tokens"     class="sidebar-num" style="font-size:9px">TK</a>
+</nav>
+
+<!-- TOP NAV -->
+<header class="topnav">
+  <div class="topnav-logo">
+    Clara Vilela<span>.</span>
+    <div class="topnav-badge">
+      <div class="dot"></div>
+      ENV: DESIGN_SYSTEM
+    </div>
+  </div>
+  <nav class="topnav-links">
+    <a href="#colors"     class="topnav-link">Colors</a>
+    <a href="#typography" class="topnav-link">Type</a>
+    <a href="#spacing"    class="topnav-link">Space</a>
+    <a href="#components" class="topnav-link">Components</a>
+    <a href="#tokens"     class="topnav-link">Tokens</a>
+    <a href="psicologia-clara-vilela/index.html" target="_blank" class="topnav-cta">→ Live Site</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="main">
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-status">
+      <div class="dot"></div>
+      DESIGN SYSTEM // EXTRACTED FROM PSICOLOGIA-CLARA-VILELA
+    </div>
+    <h1>CLARA VILELA<br><span class="dim">Design System</span></h1>
+    <p class="hero-sub">
+      Documentação visual extraída de <strong>psicologia-clara-vilela/index.html</strong> e <strong>assets/css/style.css</strong> — paleta orgânica marfim &amp; floresta, tipografia editorial Fraunces + Instrument Sans, raios amplos e componentes acolhedores.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('tokens').scrollIntoView({behavior:'smooth'})">
+        COPY TOKENS →
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('colors').scrollIntoView({behavior:'smooth'})">
+        VIEW DOCS ⊡
+      </button>
+    </div>
+    <div class="hero-meta">
+      <span class="hero-meta-item">PALETA ORGÂNICA — 19 tokens de cor</span>
+      <span class="hero-meta-item">FRAUNCES + INSTRUMENT SANS — 330 a 700</span>
+      <span class="hero-meta-item">CONTAINER 1360PX — escala fluida clamp()</span>
+      <span class="hero-meta-item">WARM LIGHT + FLORESTA — contraste editorial</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     01 — CORES
+══════════════════════════════════════ -->
+<section class="section" id="colors">
+  <div class="section-header">
+    <span class="section-index">01</span>
+    <h2 class="section-title">Color System</h2>
+    <span class="section-desc">// 19 tokens extraídos</span>
+  </div>
+
+  <!-- Accent strip -->
+  <div class="color-group-label" style="color:var(--color-accent); margin-top:0;">⚡ Accent / Brand &amp; Contraste</div>
+  <div class="accent-strip">
+    <div class="accent-block" style="background:#E4A27D;" onclick="copyText('#E4A27D')">
+      <div class="hex">#E4A27D</div>
+      <div class="label">--terra-clara · soft highlight</div>
+    </div>
+    <div class="accent-block dark" style="background:#B5603B;" onclick="copyText('#B5603B')">
+      <div class="hex">#B5603B</div>
+      <div class="label">--terra · CTA primário</div>
+    </div>
+    <div class="accent-block dark" style="background:#96492A;" onclick="copyText('#96492A')">
+      <div class="hex">#96492A</div>
+      <div class="label">--terra-escura · hover / ativo</div>
+    </div>
+    <div class="accent-block" style="background:#E6B877;" onclick="copyText('#E6B877')">
+      <div class="hex">#E6B877</div>
+      <div class="label">--ouro · destaque no escuro</div>
+    </div>
+    <div class="accent-block dark" style="background:#1F2B25;" onclick="copyText('#1F2B25')">
+      <div class="hex">#1F2B25</div>
+      <div class="label">--floresta · blocos escuros</div>
+    </div>
+  </div>
+
+  <!-- Paleta de fundos -->
+  <div class="color-group-label">Base / Backgrounds (Light &amp; Dark Sections)</div>
+  <div class="color-grid">
+    <div class="color-card" onclick="copyText('#F4EEE6')">
+      <div class="color-swatch" style="background:#F4EEE6"></div>
+      <div class="color-info"><div class="color-hex">#F4EEE6</div><div class="color-name">--marfim (bg base)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#FBF8F3')">
+      <div class="color-swatch" style="background:#FBF8F3"></div>
+      <div class="color-info"><div class="color-hex">#FBF8F3</div><div class="color-name">--papel (cards)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#F7F1E8')">
+      <div class="color-swatch" style="background:#F7F1E8"></div>
+      <div class="color-info"><div class="color-hex">#F7F1E8</div><div class="color-name">--creme (texto claro)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#EBE2D5')">
+      <div class="color-swatch" style="background:#EBE2D5"></div>
+      <div class="color-info"><div class="color-hex">#EBE2D5</div><div class="color-name">--areia (surface 2)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#E1D4C2')">
+      <div class="color-swatch" style="background:#E1D4C2"></div>
+      <div class="color-info"><div class="color-hex">#E1D4C2</div><div class="color-name">--areia-2 (surface 3)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#1F2B25')">
+      <div class="color-swatch" style="background:#1F2B25"></div>
+      <div class="color-info"><div class="color-hex">#1F2B25</div><div class="color-name">--floresta</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#2A3830')">
+      <div class="color-swatch" style="background:#2A3830"></div>
+      <div class="color-info"><div class="color-hex">#2A3830</div><div class="color-name">--floresta-2</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#18221D')">
+      <div class="color-swatch" style="background:#18221D"></div>
+      <div class="color-info"><div class="color-hex">#18221D</div><div class="color-name">--floresta-3 (rodapé)</div></div>
+    </div>
+  </div>
+
+  <!-- Paleta de texto -->
+  <div class="color-group-label">Text / Foreground</div>
+  <div class="color-grid">
+    <div class="color-card" onclick="copyText('#1E2420')">
+      <div class="color-swatch" style="background:#1E2420"></div>
+      <div class="color-info"><div class="color-hex">#1E2420</div><div class="color-name">--tinta (principal)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#4B514B')">
+      <div class="color-swatch" style="background:#4B514B"></div>
+      <div class="color-info"><div class="color-hex">#4B514B</div><div class="color-name">--tinta-2 (secundário)</div></div>
+    </div>
+    <div class="color-card" onclick="copyText('#7A7D74')">
+      <div class="color-swatch" style="background:#7A7D74"></div>
+      <div class="color-info"><div class="color-hex">#7A7D74</div><div class="color-name">--tinta-3 (apoio)</div></div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="color-group-label">Status / Botânico</div>
+  <div class="status-row">
+    <div class="status-chip" onclick="copyText('#5E8F64')">
+      <div class="status-dot" style="background:#5E8F64"></div>
+      <span style="color:#4F7A55">#5E8F64 — AGENDA ABERTA</span>
+    </div>
+    <div class="status-chip" onclick="copyText('#4F7A55')">
+      <div class="status-dot" style="background:#4F7A55"></div>
+      <span style="color:#4F7A55">#4F7A55 — STATUS LABEL</span>
+    </div>
+    <div class="status-chip" onclick="copyText('#8C9C84')">
+      <div class="status-dot" style="background:#8C9C84"></div>
+      <span style="color:#4B514B">#8C9C84 — --salvia</span>
+    </div>
+    <div class="status-chip" onclick="copyText('#D6DECF')">
+      <div class="status-dot" style="background:#D6DECF"></div>
+      <span style="color:#4B514B">#D6DECF — --salvia-clara</span>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-lang">CSS</span>
+      <button class="copy-btn" onclick="copyBlock(this)">COPY</button>
+    </div>
+    <pre><span class="c">/* Color System — Clara Vilela · Psicologia */</span>
+:root {
+  <span class="c">/* backgrounds claros */</span>
+  <span class="k">--marfim</span>:        <span class="v">#F4EEE6</span>;
+  <span class="k">--areia</span>:         <span class="v">#EBE2D5</span>;
+  <span class="k">--areia-2</span>:       <span class="v">#E1D4C2</span>;
+  <span class="k">--papel</span>:         <span class="v">#FBF8F3</span>;
+  <span class="k">--creme</span>:         <span class="v">#F7F1E8</span>;
+
+  <span class="c">/* texto */</span>
+  <span class="k">--tinta</span>:         <span class="v">#1E2420</span>;
+  <span class="k">--tinta-2</span>:       <span class="v">#4B514B</span>;
+  <span class="k">--tinta-3</span>:       <span class="v">#7A7D74</span>;
+
+  <span class="c">/* accent / brand */</span>
+  <span class="k">--terra</span>:         <span class="v">#B5603B</span>; <span class="c">/* CTA principal */</span>
+  <span class="k">--terra-escura</span>:  <span class="v">#96492A</span>; <span class="c">/* hover / pressed */</span>
+  <span class="k">--terra-clara</span>:   <span class="v">#E4A27D</span>;
+
+  <span class="c">/* botânico &amp; seções escuras */</span>
+  <span class="k">--salvia</span>:        <span class="v">#8C9C84</span>;
+  <span class="k">--salvia-clara</span>:  <span class="v">#D6DECF</span>;
+  <span class="k">--floresta</span>:      <span class="v">#1F2B25</span>;
+  <span class="k">--floresta-2</span>:    <span class="v">#2A3830</span>;
+  <span class="k">--floresta-3</span>:    <span class="v">#18221D</span>;
+  <span class="k">--ouro</span>:          <span class="v">#E6B877</span>;
+
+  <span class="c">/* borders */</span>
+  <span class="k">--linha</span>:         <span class="v">rgba(30, 36, 32, .12)</span>;
+  <span class="k">--linha-forte</span>:   <span class="v">rgba(30, 36, 32, .24)</span>;
+}</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     02 — TIPOGRAFIA
+══════════════════════════════════════ -->
+<section class="section" id="typography">
+  <div class="section-header">
+    <span class="section-index">02</span>
+    <h2 class="section-title">Typography</h2>
+    <span class="section-desc">// Fraunces (Display) · Instrument Sans (UI/Body)</span>
+  </div>
+
+  <div class="type-hero">Um espaço seguro para <em>se reencontrar.</em></div>
+  <div style="font-size:12px; font-family:monospace; color:var(--color-text-dark); margin-bottom:28px;">
+    Display: "Fraunces", Georgia, serif (SOFT 50–60) · Body: "Instrument Sans", system-ui, sans-serif
+  </div>
+
+  <div class="weight-row">
+    <div class="weight-chip">
+      <div class="weight-label">Fraunces · 340 Italic</div>
+      <div class="type-sample--serif" style="font-weight:340; font-style:italic; font-size:21px; color:var(--color-accent)">se reencontrar.</div>
+    </div>
+    <div class="weight-chip">
+      <div class="weight-label">Fraunces · 380 Display</div>
+      <div class="type-sample--serif" style="font-weight:380; font-size:21px">Um espaço seguro</div>
+    </div>
+    <div class="weight-chip">
+      <div class="weight-label">Fraunces · 400 Regular</div>
+      <div class="type-sample--serif" style="font-weight:400; font-size:21px">Cuidado e presença</div>
+    </div>
+    <div class="weight-chip">
+      <div class="weight-label">Instrument Sans · 400</div>
+      <div style="font-weight:400; font-size:17px">Escuta cuidadosa, ciência e humanidade.</div>
+    </div>
+    <div class="weight-chip">
+      <div class="weight-label">Instrument Sans · 600</div>
+      <div style="font-weight:600; font-size:16px">Agendar primeira conversa</div>
+    </div>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-row"><span class="type-tag">CRP / XS</span><span class="type-px">11px</span><span class="type-weight">600</span><span class="type-sample" style="font-size:11px; letter-spacing:.1em; text-transform:uppercase">PSICÓLOGA · CRP 06/000000 — .marca__crp</span></div>
+    <div class="type-row"><span class="type-tag">OLHO</span><span class="type-px">12.5px</span><span class="type-weight">600</span><span class="type-sample" style="font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--color-accent)">COMO POSSO TE AJUDAR — .olho</span></div>
+    <div class="type-row"><span class="type-tag">MENU</span><span class="type-px">15px</span><span class="type-weight">400</span><span class="type-sample" style="font-size:15px">Sobre · Como ajudo · Abordagem · Atendimento</span></div>
+    <div class="type-row"><span class="type-tag">BASE</span><span class="type-px">17px</span><span class="type-weight">400</span><span class="type-sample" style="font-size:17px">Psicoterapia para adultos que vivem com ansiedade ou esgotamento.</span></div>
+    <div class="type-row"><span class="type-tag">LEAD</span><span class="type-px">19–22px</span><span class="type-weight">400</span><span class="type-sample" style="font-size:20px">Texto de abertura da seção Sobre (.sobre__lead)</span></div>
+    <div class="type-row"><span class="type-tag">SEÇÃO</span><span class="type-px">37–70px</span><span class="type-weight">400</span><span class="type-sample type-sample--serif" style="font-size:32px; letter-spacing:-.035em">Cuidado para diferentes <em>momentos</em></span></div>
+    <div class="type-row"><span class="type-tag">HERO H1</span><span class="type-px">48–105px</span><span class="type-weight">380</span><span class="type-sample type-sample--serif" style="font-size:38px; letter-spacing:-.032em; font-weight:380">Um espaço seguro</span></div>
+  </div>
+
+  <div class="code-wrap" style="margin-top:20px;">
+    <div class="code-header"><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyBlock(this)">COPY</button></div>
+    <pre><span class="c">/* Typography */</span>
+:root {
+  <span class="k">--font-body</span>:    <span class="s">"Instrument Sans"</span>, <span class="s">"Instrument Sans Local"</span>, system-ui, sans-serif;
+  <span class="k">--font-display</span>: <span class="s">"Fraunces"</span>, <span class="s">"Fraunces Local"</span>, Georgia, serif;
+  <span class="k">--text-xs</span>:      <span class="v">11px</span>;                         <span class="c">/* .marca__crp */</span>
+  <span class="k">--text-eyebrow</span>: <span class="v">12.5px</span>;                       <span class="c">/* .olho, .rodape__titulo */</span>
+  <span class="k">--text-base</span>:    <span class="v">17px</span>;                         <span class="c">/* body (16.5px mobile) */</span>
+  <span class="k">--text-lead</span>:    <span class="v">clamp(19px, 1.6vw, 22px)</span>;     <span class="c">/* .sobre__lead */</span>
+  <span class="k">--text-h2</span>:      <span class="v">clamp(2.3rem, 4.6vw, 4.4rem)</span>; <span class="c">/* .titulo-secao */</span>
+  <span class="k">--text-hero</span>:    <span class="v">clamp(3rem, 6.3vw, 6.6rem)</span>;   <span class="c">/* .hero__titulo */</span>
+}</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     03 — ESPAÇAMENTO
+══════════════════════════════════════ -->
+<section class="section" id="spacing">
+  <div class="section-header">
+    <span class="section-index">03</span>
+    <h2 class="section-title">Spacing &amp; Layout</h2>
+    <span class="section-desc">// container: 1360px · ritmos fluidos</span>
+  </div>
+  <div class="spacing-list">
+    <div class="spacing-row"><span class="sp-var">--space-xs</span><span class="sp-px">6px · ritmos / pills</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:12px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--space-sm</span><span class="sp-px">14px · botões / sinais</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:28px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--space-md</span><span class="sp-px">18px · grid temas/cards</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:36px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--space-lg</span><span class="sp-px">28px · topo / garantias</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:56px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--space-xl</span><span class="sp-px">48px · rodapé / blocos</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:96px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--topo</span><span class="sp-px">88px (72px rolou)</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:176px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">--secao-py</span><span class="sp-px">96px – 168px (clamp)</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:320px"></div></div></div>
+    <div class="spacing-row"><span class="sp-var">.container</span><span class="sp-px">max 1360px · pad 20–64px</span><div class="sp-bar-wrap"><div class="sp-bar" style="width:100%"></div></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     04 — BORDER RADIUS
+══════════════════════════════════════ -->
+<section class="section" id="radius">
+  <div class="section-header">
+    <span class="section-index">04</span>
+    <h2 class="section-title">Border Radius</h2>
+    <span class="section-desc">// 7 valores + arco orgânico</span>
+  </div>
+  <div class="radius-grid">
+    <div class="radius-card"><div class="radius-shape" style="border-radius:6px"></div><div class="radius-val">6px</div><div class="radius-name">focus-visible</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:20px"></div><div class="radius-val">20px</div><div class="radius-name">sinais · cartões</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:22px"></div><div class="radius-val">22px</div><div class="radius-name">artigos · crise</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:28px"></div><div class="radius-val">28px</div><div class="radius-name">--raio · cards</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:34px"></div><div class="radius-val">34px</div><div class="radius-name">.abas painel</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:36px"></div><div class="radius-val">36px</div><div class="radius-name">.agendar bloco</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:999px"></div><div class="radius-val">999px</div><div class="radius-name">pill · botões</div></div>
+    <div class="radius-card"><div class="radius-shape" style="border-radius:50% 50% 14px 14px / 39.3% 39.3% 14px 14px"></div><div class="radius-val">50%/39%</div><div class="radius-name">.arco retrato</div></div>
+  </div>
+  <p style="font-size:12px; font-family:monospace; color:var(--color-text-dark); margin-top:8px;">
+    ★ Identidade marcada por cantos generosos (--raio: 28px em cartões, 999px em botões/etiquetas) e semicírculos em arco (.arco).
+  </p>
+</section>
+
+<!-- ══════════════════════════════════════
+     05 — SOMBRAS
+══════════════════════════════════════ -->
+<section class="section" id="shadows">
+  <div class="section-header">
+    <span class="section-index">05</span>
+    <h2 class="section-title">Shadows</h2>
+    <span class="section-desc">// 5 elevações extraídas</span>
+  </div>
+  <div class="shadow-list">
+    <div class="shadow-card">
+      <div class="shadow-preview" style="box-shadow:inset 0 0 0 1px rgba(30, 36, 32, .12)"></div>
+      <div>
+        <div class="shadow-name">shadow-hairline (--linha)</div>
+        <div class="shadow-code">inset 0 0 0 1px rgba(30, 36, 32, .12) — uso: .sinal, .formato, .selo-agenda</div>
+      </div>
+    </div>
+    <div class="shadow-card">
+      <div class="shadow-preview" style="box-shadow:0 18px 40px -18px rgba(150, 73, 42, .65); background:var(--color-accent)"></div>
+      <div>
+        <div class="shadow-name">shadow-terra</div>
+        <div class="shadow-code">0 18px 40px -18px rgba(150, 73, 42, .65) — uso: .botao--terra:hover, .flutuante</div>
+      </div>
+    </div>
+    <div class="shadow-card">
+      <div class="shadow-preview" style="box-shadow:0 24px 48px -26px rgba(31, 43, 37, .5), inset 0 0 0 1px rgba(255, 255, 255, .7); background:rgba(251, 248, 243, .9)"></div>
+      <div>
+        <div class="shadow-name">shadow-card (glass)</div>
+        <div class="shadow-code">0 24px 48px -26px rgba(31, 43, 37, .5), inset 0 0 0 1px rgba(255, 255, 255, .7) — uso: .cartao</div>
+      </div>
+    </div>
+    <div class="shadow-card">
+      <div class="shadow-preview" style="box-shadow:0 30px 60px -30px rgba(31, 43, 37, .5)"></div>
+      <div>
+        <div class="shadow-name">shadow-elevated</div>
+        <div class="shadow-code">0 30px 60px -30px rgba(31, 43, 37, .5) — uso: .cartao-nome, .formato:hover</div>
+      </div>
+    </div>
+    <div class="shadow-card">
+      <div class="shadow-preview" style="box-shadow:0 0 40px 4px rgba(230, 184, 119, .45); background:radial-gradient(circle at 34% 30%, #F6DCAE, #E2A066 46%, #B5603B 78%)"></div>
+      <div>
+        <div class="shadow-name">shadow-orbe</div>
+        <div class="shadow-code">0 0 90px 10px rgba(230, 184, 119, .28), inset -14px -18px 40px rgba(110, 50, 25, .35) — uso: .orbe__nucleo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     06 — COMPONENTES
+══════════════════════════════════════ -->
+<section class="section" id="components">
+  <div class="section-header">
+    <span class="section-index">06</span>
+    <h2 class="section-title">Components</h2>
+    <span class="section-desc">// botões · selos · cartões</span>
+  </div>
+
+  <!-- BUTTONS LIGHT -->
+  <div class="color-group-label" style="color:var(--color-accent); margin-top:0;">Botões (Sobre Fundo Claro)</div>
+  <div class="comp-stage">
+    <div class="comp-stage-label">preview · light</div>
+    <div class="comp-row">
+      <button class="ds-btn ds-btn--terra">
+        <span>Agendar primeira conversa</span>
+        <span class="ds-btn__icone" aria-hidden="true">→</span>
+      </button>
+      <button class="ds-btn ds-btn--escuro ds-btn--pequeno">Agendar conversa</button>
+      <button class="ds-btn ds-btn--contorno">Respire por 1 minuto</button>
+    </div>
+  </div>
+
+  <!-- BUTTONS DARK -->
+  <div class="comp-stage comp-stage--dark">
+    <div class="comp-stage-label">preview · floresta (#1F2B25)</div>
+    <div class="comp-row">
+      <button class="ds-btn ds-btn--claro">Começar</button>
+      <button class="ds-btn ds-btn--claro-contorno">Enviar um e-mail</button>
+      <button class="ds-btn ds-btn--terra">
+        <span>Agendar pelo WhatsApp</span>
+        <span class="ds-btn__icone" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyBlock(this)">COPY</button></div>
+    <pre><span class="c">/* Botões — Clara Vilela */</span>
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: <span class="v">14px</span>;
+  height: <span class="v">58px</span>; padding: <span class="v">0 28px</span>; border: <span class="v">0</span>; border-radius: <span class="v">999px</span>;
+  font-size: <span class="v">15.5px</span>; font-weight: <span class="v">600</span>;
+  transition: transform .6s var(--suave), box-shadow .5s var(--suave);
+}
+.botao--terra  { background: var(--terra); color: var(--creme); }
+.botao--escuro { background: var(--tinta); color: var(--creme); }
+.botao--claro  { background: var(--creme); color: var(--floresta); }
+.botao--contorno {
+  background: transparent; color: var(--tinta);
+  box-shadow: inset 0 0 0 1px var(--linha-forte);
+}</pre>
+  </div>
+
+  <!-- BADGES / EYEBROW -->
+  <div class="color-group-label" style="color:var(--color-accent);">Selos, Olhos de Seção &amp; Etiquetas</div>
+  <div class="comp-stage">
+    <div class="comp-stage-label">preview</div>
+    <div class="comp-row" style="gap:20px;">
+      <span style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(251,248,243,.8);box-shadow:inset 0 0 0 1px var(--color-border);font-size:14px;font-weight:500;color:var(--color-text-muted);">
+        <span style="width:8px;height:8px;border-radius:50%;background:#5E8F64"></span>
+        Agenda aberta · Online e presencial
+      </span>
+      <span style="display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent);">
+        <span style="width:28px;height:1px;background:currentColor;"></span>
+        COMO POSSO TE AJUDAR
+      </span>
+      <span style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:var(--color-surface-2);color:var(--color-text-muted);font-size:12.5px;font-weight:600;">
+        Ansiedade
+      </span>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="color-group-label" style="color:var(--color-accent);">Card de Tema (.tema — Passe o mouse)</div>
+  <div class="comp-stage">
+    <div class="comp-stage-label">preview · hover interativo</div>
+    <div class="ds-tema">
+      <span class="ds-tema__num">01</span>
+      <span class="ds-tema__ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
+      </span>
+      <h3 class="ds-tema__tit">Ansiedade</h3>
+      <p class="ds-tema__txt">Para quando a mente não desacelera e o corpo vive em estado de alerta.</p>
+      <span class="ds-tema__lnk">Conversar sobre isso ↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TOKENS COMPLETO
+══════════════════════════════════════ -->
+<section class="section" id="tokens">
+  <div class="section-header">
+    <span class="section-index">TK</span>
+    <h2 class="section-title">Design Tokens</h2>
+    <span class="section-desc">// CSS variables completas</span>
+  </div>
+  <div class="tokens-full">
+    <div class="code-header">
+      <span class="code-lang">CSS — COPY ALL</span>
+      <button class="copy-btn" onclick="copyBlock(this)">COPY ALL TOKENS</button>
+    </div>
+    <pre><span class="c">/**
+ * Design System — Clara Vilela · Psicologia
+ * Source: psicologia-clara-vilela/assets/css/style.css
+ * Fonts: Fraunces (Display) + Instrument Sans (Body)
+ * Theme: Organic Warm Light (Marfim) + Floresta Dark Contrast
+ */</span>
+
+@import url(<span class="s">'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600;700&display=swap'</span>);
+
+:root {
+  <span class="c">/* ── COLORS ─────────────────────────── */</span>
+  <span class="k">--marfim</span>:        <span class="v">#F4EEE6</span>;
+  <span class="k">--areia</span>:         <span class="v">#EBE2D5</span>;
+  <span class="k">--areia-2</span>:       <span class="v">#E1D4C2</span>;
+  <span class="k">--papel</span>:         <span class="v">#FBF8F3</span>;
+  <span class="k">--creme</span>:         <span class="v">#F7F1E8</span>;
+
+  <span class="k">--tinta</span>:         <span class="v">#1E2420</span>;
+  <span class="k">--tinta-2</span>:       <span class="v">#4B514B</span>;
+  <span class="k">--tinta-3</span>:       <span class="v">#7A7D74</span>;
+
+  <span class="k">--linha</span>:         <span class="v">rgba(30, 36, 32, .12)</span>;
+  <span class="k">--linha-forte</span>:   <span class="v">rgba(30, 36, 32, .24)</span>;
+
+  <span class="k">--terra</span>:         <span class="v">#B5603B</span>;
+  <span class="k">--terra-escura</span>:  <span class="v">#96492A</span>;
+  <span class="k">--terra-clara</span>:   <span class="v">#E4A27D</span>;
+
+  <span class="k">--salvia</span>:        <span class="v">#8C9C84</span>;
+  <span class="k">--salvia-clara</span>:  <span class="v">#D6DECF</span>;
+  <span class="k">--floresta</span>:      <span class="v">#1F2B25</span>;
+  <span class="k">--floresta-2</span>:    <span class="v">#2A3830</span>;
+  <span class="k">--floresta-3</span>:    <span class="v">#18221D</span>;
+  <span class="k">--ouro</span>:          <span class="v">#E6B877</span>;
+  <span class="k">--status-ok</span>:     <span class="v">#5E8F64</span>;
+
+  <span class="c">/* ── TYPOGRAPHY ─────────────────────── */</span>
+  <span class="k">--font-body</span>:     <span class="s">"Instrument Sans"</span>, system-ui, -apple-system, sans-serif;
+  <span class="k">--font-display</span>:  <span class="s">"Fraunces"</span>, Georgia, serif;
+  <span class="k">--text-base</span>:     <span class="v">17px</span>;
+  <span class="k">--text-h2</span>:       <span class="v">clamp(2.3rem, 4.6vw, 4.4rem)</span>;
+  <span class="k">--text-hero</span>:     <span class="v">clamp(3rem, 6.3vw, 6.6rem)</span>;
+
+  <span class="c">/* ── LAYOUT &amp; RADIUS ────────────────── */</span>
+  <span class="k">--topo</span>:          <span class="v">88px</span>;
+  <span class="k">--raio</span>:          <span class="v">28px</span>;
+  <span class="k">--radius-card</span>:   <span class="v">20px</span>;
+  <span class="k">--radius-pill</span>:   <span class="v">999px</span>;
+  <span class="k">--secao-py</span>:      <span class="v">clamp(96px, 11vw, 168px)</span>;
+
+  <span class="c">/* ── SHADOWS ────────────────────────── */</span>
+  <span class="k">--shadow-terra</span>:  <span class="v">0 18px 40px -18px rgba(150, 73, 42, .65)</span>;
+  <span class="k">--shadow-card</span>:   <span class="v">0 24px 48px -26px rgba(31, 43, 37, .5), inset 0 0 0 1px rgba(255, 255, 255, .7)</span>;
+  <span class="k">--shadow-elev</span>:   <span class="v">0 30px 60px -30px rgba(31, 43, 37, .5)</span>;
+
+  <span class="c">/* ── EASING ─────────────────────────── */</span>
+  <span class="k">--suave</span>:         <span class="v">cubic-bezier(.22, 1, .36, 1)</span>;
+  <span class="k">--suave-2</span>:       <span class="v">cubic-bezier(.65, 0, .35, 1)</span>;
+}
+
+body {
+  font-family: var(<span class="k">--font-body</span>);
+  background: var(<span class="k">--marfim</span>);
+  color: var(<span class="k">--tinta</span>);
+  font-size: var(<span class="k">--text-base</span>);
+  line-height: <span class="v">1.65</span>;
+}</pre>
+  </div>
+
+  <!-- QUICK START -->
+  <div style="margin-top:32px;">
+    <div class="color-group-label" style="color:var(--color-accent);">// Quick Start</div>
+    <div class="qs-grid">
+      <div class="qs-card">
+        <div class="qs-num">01</div>
+        <div class="qs-title">Import Fonts</div>
+        <div class="qs-desc">Carregue <code>Fraunces</code> (eixo óptico e itálico, 300–700) para títulos e <code>Instrument Sans</code> (400–700) para corpo e interface.</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-num">02</div>
+        <div class="qs-title">Copy Tokens</div>
+        <div class="qs-desc">Cole o bloco <code>:root</code> no topo do CSS global. Todas as cores da paleta marfim, terra, sálvia e floresta ficam prontas.</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-num">03</div>
+        <div class="qs-title">Ritmo Claro &amp; Escuro</div>
+        <div class="qs-desc">Alterne seções entre <code>--marfim</code> / <code>--areia</code> e blocos de respiro/agendamento em <code>--floresta</code> usando <code>--ouro</code> para ênfases.</div>
+      </div>
+      <div class="qs-card">
+        <div class="qs-num">04</div>
+        <div class="qs-title">Tipografia Expressiva</div>
+        <div class="qs-desc">Nos títulos em <code>Fraunces</code>, aplique <code>letter-spacing: -0.032em</code>, <code>SOFT 50–60</code> e palavras-chave em <code>&lt;em&gt;</code> na cor <code>--terra</code>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- .main -->
+
+<div class="toast" id="toast">// COPIED</div>
+
+<script>
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => showToast('// ' + text + ' COPIED'));
+  }
+  function copyBlock(btn) {
+    const pre = btn.closest('.code-wrap, .tokens-full').querySelector('pre');
+    const prevLabel = btn.textContent;
+    navigator.clipboard.writeText(pre.textContent).then(() => {
+      showToast('// TOKENS COPIED');
+      btn.textContent = '✓ COPIED';
+      setTimeout(() => btn.textContent = prevLabel, 2000);
+    });
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  // Highlight sidebar on scroll
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.sidebar-num');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('.sidebar-num[href="#'+e.target.id+'"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
